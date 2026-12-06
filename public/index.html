@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Item Inventory</h1>
+      <p>Express REST API & Live Logger</p>
+    </header>
+
+    <form id="item-form" class="card">
+      <input type="hidden" id="item-id">
+      <div class="input-group">
+        <input type="text" id="name" placeholder="Item Name" required>
+        <input type="text" id="category" placeholder="Category (e.g., Work)">
+        <select id="status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+      </div>
+      <div class="btn-group">
+        <button type="submit" id="submit-btn" class="btn-primary">Add Item</button>
+        <button type="button" id="cancel-btn" class="btn-secondary hidden">Cancel</button>
+      </div>
+    </form>
+
+    <div class="card">
+      <div class="list-header">
+        <h2>Items</h2>
+        <span id="item-count" class="badge">0 items</span>
+      </div>
+      <div id="items-list" class="items-grid"></div>
+    </div>
+
+    <div class="card console-card">
+      <div class="list-header">
+        <h2>Client Request Log</h2>
+        <button type="button" id="clear-logs" class="btn-small">Clear</button>
+      </div>
+      <div id="log-output" class="console-box"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
